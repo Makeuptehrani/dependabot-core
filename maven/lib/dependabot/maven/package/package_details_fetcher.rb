@@ -71,7 +71,7 @@ module Dependabot
             releases: versions.map do |version_details|
               Dependabot::Package::PackageRelease.new(
                 version: version_details.fetch(:version),
-                released_at: version_details.fetch(:release_date),
+                released_at: version_details.fetch(:release_date, nil),
                 url: version_details.fetch(:source_url)
               )
             end
