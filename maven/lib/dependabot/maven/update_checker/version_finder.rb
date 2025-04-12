@@ -41,7 +41,6 @@ module Dependabot
           @repositories = T.let(nil, T.nilable(T::Array[T::Hash[String, T.untyped]]))
           @released_check = T.let({}, T::Hash[Version, T::Boolean])
           @package_details_fetcher = T.let(nil, T.nilable(Package::PackageDetailsFetcher))
-          @package_details = T.let(nil, T.nilable(Dependabot::Package::PackageDetails))
         end
 
         sig { returns(Package::PackageDetailsFetcher) }
