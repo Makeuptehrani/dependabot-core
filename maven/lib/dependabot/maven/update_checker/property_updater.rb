@@ -30,13 +30,18 @@ module Dependabot
             dependencies_using_property.all? do |dep|
               next false if includes_property_reference?(updated_version(dep))
 
-              versions = VersionFinder.new(
+              package_fetcher = VersionFinder.new(
                 dependency: dep,
                 dependency_files: dependency_files,
                 credentials: credentials,
                 ignored_versions: ignored_versions,
                 security_advisories: []
-              ).package_details_fetcher.versions.map { |v| v.fetch(:version) }
+              ).package_details_fetcher
+
+              versions = package_fetcher
+                         .package_details
+                         .releases
+                         .map(&:version)
 
               versions.include?(updated_version(dep)) || versions.none?
             end
