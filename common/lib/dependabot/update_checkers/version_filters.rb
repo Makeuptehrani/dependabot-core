@@ -36,6 +36,22 @@ module Dependabot
           end
         end
       end
+
+      sig do
+        params(
+          releases: T::Array[Dependabot::Package::PackageRelease],
+          security_advisories: T::Array[SecurityAdvisory]
+        )
+          .returns(T::Array[Dependabot::Package::PackageRelease])
+      end
+      def self.filter_vulnerable_releases(releases, security_advisories)
+        releases.reject do |r|
+          v = r.version
+          security_advisories.any? do |a|
+            a.vulnerable?(v)
+          end
+        end
+      end
     end
   end
 end
